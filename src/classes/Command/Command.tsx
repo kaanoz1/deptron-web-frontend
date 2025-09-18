@@ -2,14 +2,13 @@
 
 import { JSX } from "react";
 import { IdleState } from "../Status/IdleState";
-import { State, TStateValue } from "../Status/State";
 
 export type TCommandConstructorParameters = { command: string };
 
 export abstract class Command {
     protected abstract _command: string;
     protected abstract _description: string;
-    protected _state: State = new IdleState();
+    protected _state = new IdleState();
 
     getCommand() {
         return this._command;
@@ -25,13 +24,9 @@ export abstract class Command {
         return this._state;
     }
 
-    setState(state: State) {
-        this._state = state;
-    }
-
     toJSON(): CommandJSON {
-        return { command: this._command, state: this.getState().getValue() };
+        return { command: this._command };
     }
 }
 
-export type CommandJSON = { command: string; state: TStateValue };
+export type CommandJSON = { command: string };

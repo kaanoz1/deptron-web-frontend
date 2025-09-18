@@ -3,16 +3,15 @@
 import { FC } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { FilePen, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
 
 import ytuMint from "@/assets/images/ytu_mint.jpg";
-import { Montserrat } from "next/font/google";
 
 const Footer: FC = () => {
     return (
         <footer className="w-full px-5 py-4 h-[75px] border-t shadow-sm bg-white">
             <div className="flex justify-between items-center mx-auto max-w-7xl">
-                <Link
+                {/* <Link
                     href="https://forms.gle/5326r8QiA5tqPfBB8"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -26,7 +25,7 @@ const Footer: FC = () => {
                     >
                         Bize katılmak ister misiniz?
                     </span>
-                </Link>
+                </Link> */}
 
                 <div className="flex items-center gap-4">
                     <Link
@@ -128,10 +127,3 @@ const Footer: FC = () => {
 };
 
 export default Footer;
-
-const montserrat = Montserrat({
-    subsets: ["latin"],
-    weight: ["400", "600"],
-    variable: "--font-montserrat",
-    display: "swap",
-});

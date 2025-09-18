@@ -40,6 +40,12 @@ import { TurnInPlaceLeft } from "@/classes/Command/Commands/TurnInPlaceLeft";
 import { CurveMinus } from "@/classes/Command/Commands/CurveMinus";
 import { CurveStraight } from "@/classes/Command/Commands/CurveStraigth";
 import { CurvePlus } from "@/classes/Command/Commands/CurvePlus";
+import {
+    Senaryo1,
+    Senaryo2,
+    Senaryo3,
+    Senaryo4,
+} from "@/classes/Command/Commands/Scenarios";
 
 type Props = {
     connection: HubConnection;
@@ -179,6 +185,10 @@ const Commands: FC<Props> = ({
 export default Commands;
 
 const COMMANDS = [
+    new Senaryo1(),
+    new Senaryo2(),
+    new Senaryo3(),
+    new Senaryo4(),
     new ForwardCommand(),
     new BackCommand(),
     new LeftCommand(),
